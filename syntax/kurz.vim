@@ -13,6 +13,7 @@ syntax match kurzMethod "\.\@1<=\h\w*\ze("
 syntax match kurzModel "\<[A-Z]\w*\>"
 syntax match kurzConstant "\<[A-Z][A-Z0-9_]\+\>"
 syntax match kurzNumber "\<\d[0-9_]*\%(\.\d\+\)\=\>"
+syntax match kurzNumber "\<0[xX]\x\+\>"
 syntax match kurzFunction "^\s*\zs[a-z_]\w*\ze(.*)\s*\%(:\s*[^=]\+\)\=\s*=\%([=>]\)\@!"
 
 syntax keyword kurzConditional if else elif
