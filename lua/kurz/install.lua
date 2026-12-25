@@ -57,7 +57,7 @@ local function run_all(commands, done)
   step(1)
 end
 
-local function setup_command() return WINDOWS and { "cmd", "/c", "setup.cmd", cwd = M.home() } or { "sh", "./setup.sh", cwd = M.home() } end
+local function setup_command() return WINDOWS and { "cmd", "/c", ".\\setup.cmd", cwd = M.home() } or { "sh", "./setup.sh", cwd = M.home() } end
 
 -- The newest version that passed all of Kurz's tests on GitHub: found(commit), or found(nil, problem)
 local function newest(found)
