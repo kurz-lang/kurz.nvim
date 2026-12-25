@@ -1,0 +1,70 @@
+*kurz.txt*  Kurz for Neovim
+
+						*kurz* *kurz.nvim*
+Everything for writing Kurz: https://kurz-lang.github.io/kurz/
+
+Commands ................ |kurz-commands|
+Suggestions ............. |kurz-suggestions|
+Settings ................ |kurz-settings|
+The compiler ............ |kurz-compiler|
+
+==============================================================================
+COMMANDS						*kurz-commands*
+
+							*:KurzRun*
+:KurzRun [words]	Saves and runs this program. The words are its
+			arguments. `q` closes the window with the output.
+
+							*:KurzBuild*
+:KurzBuild [system]	Makes a program file that runs without Kurz. The
+			system is only needed for another computer: windows-x64,
+			linux-x64, linux-arm64, mac-arm64 or mac-x64.
+
+							*:KurzTest*
+:KurzTest		Runs the tests in this file.
+
+							*:KurzUpdate*
+:KurzUpdate		Gets the newest version of Kurz now, or sets Kurz up.
+
+==============================================================================
+SUGGESTIONS						*kurz-suggestions*
+
+Suggestions come while you type. |i_CTRL-N| and |i_CTRL-P| choose one, CTRL-Y
+takes it, and |i_CTRL-X_CTRL-O| asks for them. With nvim-cmp or blink.cmp,
+those plugins show them.
+
+They come from a small language server inside the plugin, so Neovim's own keys
+for language servers work too: |K| explains a word, |gO| shows the outline, and
+|vim.lsp.buf.definition()| goes to the place where a name was made.
+
+Mistakes appear when a file is opened or saved. See |vim.diagnostic|.
+
+==============================================================================
+SETTINGS						*kurz-settings*
+
+The plugin works without calling setup. These are the defaults: >lua
+
+    require("kurz").setup({
+      path = "",
+      updates = true,
+      check = true,
+      suggest = true,
+    })
+<
+path		The Kurz compiler to use. Empty: see |kurz-compiler|.
+updates		Get new versions of the plugin's own copy once a day.
+check		Show mistakes when a file is opened or saved. The program is
+		compiled for that, but not run.
+suggest		Show suggestions while typing, if no completion plugin does it.
+
+==============================================================================
+THE COMPILER						*kurz-compiler*
+
+Without the setting `path`, the plugin uses the nearest Kurz folder that is
+set up: above the file, above the current folder, or on the PATH. If there is
+none, it gets its own copy from GitHub, in the folder "kurz" of
+`stdpath("data")`, and only takes versions that passed all tests.
+
+`:checkhealth kurz` shows which one it uses, and what is missing.
+
+ vim:tw=78:ts=8:noet:ft=help:norl:
