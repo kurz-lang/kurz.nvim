@@ -79,6 +79,7 @@ local function initialize(letters)
       hoverProvider = true,
       definitionProvider = true,
       documentSymbolProvider = true,
+      documentFormattingProvider = true,
     },
   }
 end
@@ -116,6 +117,24 @@ local function check(uri, dispatchers)
   running[uri] = made
 end
 
+-- vim.lsp.buf.format(), with kurz format. It works on a copy, so changes that are not saved are formatted too. A program
+-- with a mistake in its layout stays as it is.
+local function format(uri, callback)
+  local compiler = require("kurz.install").for_checks(vim.uri_to_fname(uri))
+  if not compiler then return callback(nil, nil) end
+  local folder, old = vim.fn.tempname(), lines_of(uri)
+  vim.fn.mkdir(folder, "p")
+  local copy = vim.fs.joinpath(folder, "program.kurz")
+  vim.fn.writefile(old, copy)
+  vim.system({ compiler, "format", copy }, { text = true }, vim.schedule_wrap(function(done)
+    local new = done.code == 0 and vim.fn.readfile(copy) or old
+    vim.fn.delete(folder, "rf")
+    if vim.deep_equal(new, old) then return callback(nil, nil) end
+    local all = { start = { line = 0, character = 0 }, ["end"] = { line = #old, character = 0 } }
+    callback(nil, { { range = all, newText = table.concat(new, "\n") .. "\n" } })
+  end))
+end
+
 -- What vim.lsp.start takes as its cmd. letters: whether each letter brings suggestions, and not only a dot
 function M.new(letters)
   return function(dispatchers)
@@ -123,6 +142,10 @@ function M.new(letters)
     local server = {}
     function server.request(method, given, callback)
       number = number + 1
+      if method == "textDocument/formatting" then
+        format(given.textDocument.uri, callback)
+        return true, number
+      end
       local result
       if method == "initialize" then result = initialize(letters)
       elseif method == "shutdown" then result = vim.NIL

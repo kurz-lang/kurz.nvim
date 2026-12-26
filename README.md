@@ -17,6 +17,7 @@ for n in 1..3:
 - **Explanations** of the word under the cursor with `K`, go to definition, and an outline of the models and functions
 - **Mistakes** shown at their line when you open or save a file
 - `:KurzRun`, `:KurzBuild` and `:KurzTest`
+- The usual layout with `:lua vim.lsp.buf.format()`, which uses `kurz format`
 - Indenting after `:` and `=`, and comments with `gc`
 - The language itself: the plugin gets Kurz from GitHub the first time and keeps it up to date
 

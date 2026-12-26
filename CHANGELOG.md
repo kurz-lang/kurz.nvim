@@ -1,5 +1,11 @@
 # Changes
 
+## 0.0.3
+
+- `vim.lsp.buf.format()` gives a program the usual layout, like the new `kurz format`.
+- Suggestions and explanations for what is new in Kurz: themes, gauges, big text and `is_held` for terminal programs, `start_fetch` for loading in the background, and `list_files`.
+- Colours for numbers such as `0xFF`.
+
 ## 0.0.2
 
 The first release. It has the same number as the VS Code extension, which can do the same.

@@ -181,6 +181,12 @@ vim.api.nvim_buf_set_lines(0, 2, 3, false, { "print(x)" })
 vim.cmd("silent write")
 wait("and goes away", function() return #vim.diagnostic.get(0) == 0 end)
 
+open("messy.kurz", "x:=1\nif x==1:\n  print( x,2 )")
+wait("the server starts for it", function() return #vim.lsp.get_clients({ bufnr = 0 }) == 1 end)
+vim.lsp.buf.format({ timeout_ms = 10000 })
+same(vim.api.nvim_buf_get_lines(0, 0, -1, false), { "x := 1", "if x == 1:", "    print(x, 2)" }, "vim.lsp.buf.format")
+vim.cmd("silent write")
+
 -- The programs write files: without a window, what a terminal shows is not certain to end up in its buffer
 local kurz = require("kurz")
 local made = vim.fs.joinpath(folder, "made.txt")
